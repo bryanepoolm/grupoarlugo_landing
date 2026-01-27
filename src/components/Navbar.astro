@@ -1,0 +1,66 @@
+---
+const links = [
+    { text: "Kits Solares", href: "#kits" },
+    { text: "Productos", href: "#productos" },
+    { text: "Empaquetado", href: "#empaquetado" },
+    { text: "Nosotros", href: "#nosotros" },
+];
+---
+
+<header
+    class="fixed top-0 w-full z-50 transition-all duration-300 group hover:bg-white hover:text-black text-white mix-blend-difference"
+    id="main-header"
+>
+    <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+        <a
+            href="/"
+            class="text-xl font-semibold tracking-widest uppercase z-10"
+        >
+            Grupo Arlugo
+        </a>
+
+        <nav class="hidden md:block">
+            <ul class="flex space-x-6">
+                {
+                    links.map((link) => (
+                        <li>
+                            <a
+                                href={link.href}
+                                class="text-sm font-medium hover:text-gray-500 transition-colors"
+                            >
+                                {link.text}
+                            </a>
+                        </li>
+                    ))
+                }
+            </ul>
+        </nav>
+
+        <div class="hidden md:block">
+            <a
+                href="#contacto"
+                class="text-sm font-medium hover:text-gray-500 transition-colors"
+            >
+                Cotiza
+            </a>
+        </div>
+    </div>
+
+    <!-- Mobile Menu Button (Placeholder) -->
+    <div class="md:hidden absolute right-6 top-5">
+        <button class="p-2"> Menu </button>
+    </div>
+</header>
+
+<script>
+    const header = document.getElementById("main-header");
+    window.addEventListener("scroll", () => {
+        if (window.scrollY > 50) {
+            header?.classList.add("bg-white", "text-black", "shadow-sm");
+            header?.classList.remove("text-white", "mix-blend-difference");
+        } else {
+            header?.classList.remove("bg-white", "text-black", "shadow-sm");
+            header?.classList.add("text-white", "mix-blend-difference");
+        }
+    });
+</script>
