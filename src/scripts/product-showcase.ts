@@ -51,7 +51,7 @@ function openModal(category: string) {
                 <h4 class="text-2xl font-bold mb-4 text-gray-900">${item.title}</h4>
                 <p class="text-gray-600 mb-6 text-lg leading-relaxed">${item.description}</p>
                 <a href="#contacto" onclick="document.getElementById('product-modal').classList.add('hidden')" class="bg-gray-900 text-white px-8 py-3 rounded hover:bg-red-600 transition-colors inline-block font-medium">
-                    Cotizar este modelo
+                    Cotizar productos
                 </a>
             </div>
         `;

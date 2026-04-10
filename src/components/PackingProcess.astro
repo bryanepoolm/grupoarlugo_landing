@@ -1,13 +1,10 @@
 ---
-import { Image } from "astro:assets";
-// Import all images from the folder
-import pack1 from "../assets/kits_empaquetados/trabajadores_cargando_cajas.png";
-import pack2 from "../assets/kits_empaquetados/empaquetado_2.jpg";
-import pack3 from "../assets/kits_empaquetados/mujer_empaquetando.png";
-import pack4 from "../assets/kits_empaquetados/empaquetado_4.jpg";
-import pack5 from "../assets/kits_empaquetados/empaquetado_5.jpg";
-
-const packImages = [pack1, pack2, pack4, pack5, pack3];
+const packImages = [
+    "/assets/preparando-mercania/IMG_3066.JPG",
+    "/assets/preparando-mercania/IMG_3067.JPG",
+    "/assets/preparando-mercania/IMG_3070.JPG",
+    "/assets/preparando-mercania/IMG_3074.JPG",
+];
 ---
 
 <section id="empaquetado" class="py-24 bg-gray-50 text-gray-900">
@@ -18,35 +15,41 @@ const packImages = [pack1, pack2, pack4, pack5, pack3];
             class="order-2 lg:order-1 animate-on-scroll opacity-0 translate-y-10 transition-all duration-700 ease-out"
         >
             <h2 class="text-4xl font-bold mb-6">
-                Empaquetado Seguro para Envíos Nacionales e Internacionales
+                Tecnología IQF: La mejor tecnología para conservar la frescura
             </h2>
             <p class="text-gray-600 mb-6 text-lg">
-                En Grupo Arlugo, entendemos que la seguridad de tu equipo es
-                primordial. Nuestro proceso de empaquetado cumple con los más
-                altos estándares para asegurar que tu kit llegue intacto a
-                cualquier parte del mundo.
+                Individual Quick Freezing (IQF). Nuestro proceso de congelado
+                rápido individual garantiza que cada pieza de fruta se congele
+                de forma independiente, manteniendo sus propiedades únicas.
             </p>
             <ul class="space-y-4 mb-8">
                 <li class="flex items-start">
-                    <span class="mr-3 text-red-600 text-xl">✓</span>
-                    <span>Protección reforzada contra impactos.</span>
-                </li>
-                <li class="flex items-start">
-                    <span class="mr-3 text-red-600 text-xl">✓</span>
-                    <span>Paletizado profesional para manejo eficiente.</span>
-                </li>
-                <li class="flex items-start">
-                    <span class="mr-3 text-red-600 text-xl">✓</span>
+                    <span class="mr-3 text-red-600 text-xl">❄️</span>
                     <span
-                        >Sellado hermético para protección contra humedad.</span
+                        ><strong>Textura y Sabor Intactos:</strong> Mantiene la textura,
+                        sabor y nutrientes originales.</span
+                    >
+                </li>
+                <li class="flex items-start">
+                    <span class="mr-3 text-red-600 text-xl">💎</span>
+                    <span
+                        ><strong>Cero Cristalización:</strong> Evita la formación
+                        de cristales grandes.</span
+                    >
+                </li>
+                <li class="flex items-start">
+                    <span class="mr-3 text-red-600 text-xl">🏭</span>
+                    <span
+                        ><strong>Ideal para Industria:</strong> Perfecto para repostería,
+                        smoothies y más.</span
                     >
                 </li>
             </ul>
             <a
                 href="#contacto"
-                class="bg-gray-900 text-white px-8 py-3 rounded hover:bg-gray-800 transition shadow-lg"
+                class="bg-gray-900 text-white px-8 py-3 rounded hover:bg-gray-800 transition shadow-lg inline-block"
             >
-                Solicitar Información de Envío
+                Solicitar Cotización
             </a>
         </div>
 
@@ -58,10 +61,10 @@ const packImages = [pack1, pack2, pack4, pack5, pack3];
                     <div
                         class={`rounded-lg overflow-hidden shadow-lg transition-transform duration-300 hover:scale-[1.02] ${index === 0 ? "col-span-2 row-span-2" : ""}`}
                     >
-                        <Image
+                        <img
                             src={img}
-                            alt={`Proceso de empaquetado ${index + 1}`}
-                            class="w-full h-full object-cover"
+                            alt={`Proceso IQF ${index + 1}`}
+                            class="w-full h-full object-cover min-h-[15rem]"
                         />
                     </div>
                 ))

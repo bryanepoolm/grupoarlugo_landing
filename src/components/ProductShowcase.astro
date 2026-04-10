@@ -1,64 +1,52 @@
 ---
-import { Image } from "astro:assets";
-import inverterImg from "../assets/productos/HIGH-FREQUENCY-OFF-GRID-SOLAR-INVERTER-PV1800-LV-Series.png";
-import batteryImg from "../assets/productos/lth-bateria-acumulador-para-aplicaciones-solares.avif";
-import trojanImg from "../assets/kits_empaquetados/BATERIA-CICLO-PROFUNDO-AGM-TROJAN-12V-135Ah-SAGM-12-135-1700-CYCLES-@-50-DOD.jpg";
-import luxpowerImg from "../assets/productos/luxpower-lux-sna-3000w.png";
-import solarPanelImg from "../assets/productos/solar-panel.png";
-import solarHCImg from "../assets/kits_empaquetados/Módulo HC 108 400-410 Watt.webp";
-
 const categories = {
     products: {
-        paneles: [
+        tropicales: [
             {
-                title: "Módulo HC 108 400-410 Watt",
-                image: solarHCImg,
+                title: "Plátano IQF",
+                image: "/assets/detalle-servicios.jpeg",
                 description:
-                    "La celda solar multibarra adopta una nueva tecnología para mejorar la eficiencia de los módulos y ofrece un mejor aspecto estético. Precio estimado: $3,580 MXN.",
+                    "Plátano procesado y congelado con la tecnología IQF, ideal para smoothies y repostería.",
             },
             {
-                title: "Longi High Efficiency All Black Solar Panels 350W Monocrystalline",
-                image: solarPanelImg,
+                title: "Piña IQF",
+                image: "/assets/detalle-servicios.jpeg",
                 description:
-                    "Ensamblados con celdas PERC Multi-busbar de alta eficiencia, ofrece mayor potencia de salida y mejor rendimiento dependiente de la temperatura. Precio estimado: $205 - $235 USD.",
-            },
-            /* {
-                title: "Panel Policristalino 330W",
-                image: solarPanelImg, // Placeholder reuse
-                description:
-                    "Excelente relación costo-beneficio para proyectos de gran escala.",
-            }, */
-        ],
-        inversores: [
-            {
-                title: "Must PV18 Series",
-                image: inverterImg,
-                description:
-                    "Inversor híbrido de alto rendimiento 3KW-5KW. Precio estimado: $350 - $400 USD.",
+                    "Piña cortada en cubos, manteniendo su frescura y dulzor característico.",
             },
             {
-                title: "LuxPower SNA 3000",
-                image: luxpowerImg,
+                title: "Mango IQF",
+                image: "/assets/detalle-servicios.jpeg",
                 description:
-                    "Gestión inteligente de energía y monitoreo remoto. Precio estimado: $597 USD.",
+                    "Trozos de mango mexicano listos para exportación y consumo industrial.",
             },
         ],
-        baterias: [
+        berries: [
             {
-                title: "Batería LTH Solar",
-                image: batteryImg,
+                title: "Fresa IQF",
+                image: "/assets/detalle-servicios.jpeg",
                 description:
-                    "Está diseñada para soportar un gran número de ciclos de vida sin afectar su desempeño. Es ideal para proveer la energía necesaria a sistemas aislados de red y alumbrado público. Precio estimado: $4,580 MXN.",
+                    "Fresas enteras congeladas con textura y sabor intactos.",
             },
             {
-                title: "Batería Trojan AGM 135Ah",
-                image: trojanImg,
+                title: "Zarzamora y Frambuesa IQF",
+                image: "/assets/detalle-servicios.jpeg",
                 description:
-                    "Baterías de ciclo profundo de electrolito líquido es el buque insignia de la gama de baterías de Trojan. Ha sido diseñada para proporcionar una durabilidad extrema y un rendimiento sobresaliente. Precio estimado: $14,500 MXN.",
+                    "Berries premium seleccionadas con cero cristalización.",
+            },
+        ],
+        servicios: [
+            {
+                title: "Exportación a Gran Escala",
+                image: "/assets/persona-subiendo-mercancia.jpeg",
+                description:
+                    "Capacidad logística para atender demandas internacionales con abastecimiento continuo.",
             },
         ],
     },
 };
+---
+
 ---
 
 <section id="productos" class="py-24 bg-white text-gray-900">
@@ -75,95 +63,51 @@ const categories = {
 
         <!-- Category Grid -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <!-- Categoria: Paneles -->
             <div
                 class="category-card cursor-pointer group bg-gray-50 rounded-2xl p-8 hover:bg-gray-100 transition-all duration-300 animate-on-scroll opacity-0 translate-y-10"
-                data-category="paneles"
+                data-category="tropicales"
             >
-                <div class="h-48 flex items-center justify-center mb-6">
-                    <!-- Icono Panel Solar -->
-                    <svg
-                        class="w-32 h-32 text-gray-700 group-hover:text-red-600 transition-colors"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                    >
-                        <path
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="1.5"
-                            d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"
-                        ></path>
-                        <path
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="1.5"
-                            d="M13 10V3L4 14h7v7l9-11h-7z"></path>
-                    </svg>
+                <div
+                    class="h-48 flex items-center justify-center mb-6 text-8xl transition-transform group-hover:scale-110"
+                >
+                    🍌
                 </div>
                 <h3 class="text-2xl font-bold text-center mb-2">
-                    Paneles Solares
+                    Frutas Tropicales
                 </h3>
                 <p class="text-center text-gray-500">
-                    Conoce nuestro catalogo de paneles solares desde $3,580 MXN.
+                    Plátano, piña y mango de exportación 100% mexicano.
                 </p>
             </div>
 
-            <!-- Categoria: Inversores -->
             <div
                 class="category-card cursor-pointer group bg-gray-50 rounded-2xl p-8 hover:bg-gray-100 transition-all duration-300 animate-on-scroll opacity-0 translate-y-10 delay-100"
-                data-category="inversores"
+                data-category="berries"
             >
                 <div
-                    class="h-48 flex items-center justify-center mb-6 relative"
+                    class="h-48 flex items-center justify-center mb-6 text-8xl transition-transform group-hover:scale-110"
                 >
-                    <svg
-                        class="w-32 h-32 text-gray-700 group-hover:text-red-600 transition-colors"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="1.5"
-                    >
-                        <rect x="4" y="2" width="16" height="20" rx="2"></rect>
-                        <path d="M12 14v4"></path>
-                        <path d="M12 6v2"></path>
-                        <circle cx="12" cy="12" r="2"></circle>
-                        <path d="M8 6h.01"></path>
-                        <path d="M16 6h.01"></path>
-                    </svg>
+                    🍓
                 </div>
-                <h3 class="text-2xl font-bold text-center mb-2">Inversores</h3>
+                <h3 class="text-2xl font-bold text-center mb-2">Berries IQF</h3>
                 <p class="text-center text-gray-500">
-                    Conoce nuestro catalogo de inversores solares a partir de
-                    $6,800 MXN.
+                    Fresas, frambuesas y zarzamoras congeladas con la mejor
+                    tecnología.
                 </p>
             </div>
 
-            <!-- Categoria: Baterias -->
             <div
                 class="category-card cursor-pointer group bg-gray-50 rounded-2xl p-8 hover:bg-gray-100 transition-all duration-300 animate-on-scroll opacity-0 translate-y-10 delay-200"
-                data-category="baterias"
+                data-category="servicios"
             >
                 <div
-                    class="h-48 flex items-center justify-center mb-6 relative"
+                    class="h-48 flex items-center justify-center mb-6 text-8xl transition-transform group-hover:scale-110"
                 >
-                    <svg
-                        class="w-32 h-32 text-gray-700 group-hover:text-red-600 transition-colors"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="1.5"
-                    >
-                        <rect x="4" y="6" width="16" height="14" rx="2"></rect>
-                        <path d="M14 2v4"></path>
-                        <path d="M10 2v4"></path>
-                        <path d="M12 12v4"></path>
-                        <path d="M10 14h4"></path>
-                    </svg>
+                    🚢
                 </div>
-                <h3 class="text-2xl font-bold text-center mb-2">Baterías</h3>
+                <h3 class="text-2xl font-bold text-center mb-2">Exportación</h3>
                 <p class="text-center text-gray-500">
-                    Conoce nuestro catalogo de baterias desde $4,580 MXN.
+                    Logística y abastecimiento continuo a nivel global.
                 </p>
             </div>
         </div>
