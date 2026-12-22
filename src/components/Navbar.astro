@@ -1,66 +1,57 @@
 ---
 const links = [
-    { text: "Kits Solares", href: "#kits" },
-    { text: "Productos", href: "#productos" },
-    { text: "Empaquetado", href: "#empaquetado" },
-    { text: "Nosotros", href: "#nosotros" },
+    ["Kits Solares", "#kits"], ["Productos", "#productos"],
+    ["Aplicaciones", "#aplicaciones"], ["Empaquetado", "#empaquetado"], ["Nosotros", "#nosotros"]
 ];
 ---
-
-<header
-    class="fixed top-0 w-full z-50 transition-all duration-300 group hover:bg-white hover:text-black text-white mix-blend-difference"
-    id="main-header"
->
-    <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-        <a
-            href="/"
-            class="text-xl font-semibold tracking-widest uppercase z-10"
-        >
-            Grupo Arlugo
-        </a>
-
-        <nav class="hidden md:block">
-            <ul class="flex space-x-6">
-                {
-                    links.map((link) => (
-                        <li>
-                            <a
-                                href={link.href}
-                                class="text-sm font-medium hover:text-gray-500 transition-colors"
-                            >
-                                {link.text}
-                            </a>
-                        </li>
-                    ))
-                }
-            </ul>
-        </nav>
-
-        <div class="hidden md:block">
-            <a
-                href="#contacto"
-                class="text-sm font-medium hover:text-gray-500 transition-colors"
-            >
-                Cotiza
-            </a>
-        </div>
-    </div>
-
-    <!-- Mobile Menu Button (Placeholder) -->
-    <div class="md:hidden absolute right-6 top-5">
-        <button class="p-2"> Menu </button>
-    </div>
+<header id="main-header">
+    <a href="#kits" class="brand" aria-label="Grupo Arlugo, inicio">
+        <svg viewBox="0 0 44 34" width="41" fill="currentColor" aria-hidden="true">
+            <path d="M1 31 19 2h6L8 31zM14 31 26.5 11 40 31h-8l-5.5-9-5 9z"/>
+        </svg>
+        Grupo Arlugo
+    </a>
+    <nav id="site-links" aria-label="Principal">
+        {links.map(([text,href]) => <a href={href}>{text}</a>)}
+    </nav>
+    <a href="#contacto" class="quote">Cotiza</a>
+    <button aria-controls="site-links" aria-expanded="false" aria-label="Menú"><span></span><span></span></button>
 </header>
-
+<style>
+    header{position:fixed;inset:0 0 auto;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:0 4vw;height:74px;color:white;font-size:14px;font-weight:500;transition:background .35s,color .35s,box-shadow .35s}
+    header.light,header.open{background:#fffffff5;backdrop-filter:blur(18px);color:#171a20;box-shadow:0 1px 0 #0001}
+    .brand{display:flex;align-items:center;gap:10px;text-transform:uppercase;font-size:18px;letter-spacing:.13em;font-weight:600}
+    nav{display:flex;gap:clamp(18px,2.1vw,44px)}
+    nav a{position:relative;padding:8px 0}
+    nav a:after{content:"";position:absolute;inset:auto 0 0;height:1px;background:currentColor;transform:scaleX(0);transition:transform .3s}
+    nav a:is(:hover,:focus-visible):after{transform:scaleX(1)}
+    .quote{border:1px solid;border-radius:5px;padding:8px 25px;transition:background .3s}
+    .quote:hover{background:#9993}
+    button{display:none}
+    @media(max-width:1020px){
+        header{height:64px;gap:12px}
+        .brand{font-size:clamp(12px,3.4vw,17px);gap:6px;letter-spacing:.1em}
+        .brand svg{width:30px}
+        .quote{margin-left:auto;padding:6px 14px;font-size:13px}
+        button{display:grid;align-content:center;gap:6px;width:36px;height:44px;justify-content:center}
+        button span{width:23px;height:1.5px;background:currentColor;transition:transform .3s}
+        .open span:first-child{transform:translateY(3.75px) rotate(45deg)}
+        .open span:last-child{transform:translateY(-3.75px) rotate(-45deg)}
+        nav{position:absolute;inset:100% 0 auto;background:white;color:#171a20;display:grid;gap:8px;padding:20px 6vw 32px;box-shadow:0 24px 36px #0002;visibility:hidden;opacity:0;transition:opacity .25s,visibility .25s}
+        .open nav{visibility:visible;opacity:1}
+    }
+</style>
 <script>
-    const header = document.getElementById("main-header");
-    window.addEventListener("scroll", () => {
-        if (window.scrollY > 50) {
-            header?.classList.add("bg-white", "text-black", "shadow-sm");
-            header?.classList.remove("text-white", "mix-blend-difference");
-        } else {
-            header?.classList.remove("bg-white", "text-black", "shadow-sm");
-            header?.classList.add("text-white", "mix-blend-difference");
-        }
-    });
+    const header = document.querySelector("#main-header")!;
+    const menu = header.querySelector("button")!;
+    function toggle(open:boolean) {
+        header.classList.toggle("open",open);
+        menu.setAttribute("aria-expanded",String(open));
+    }
+    menu.onclick = () => toggle(!header.classList.contains("open"));
+    document.addEventListener("click",e=>{if (!menu.contains(e.target as Node)) toggle(false)});
+    document.addEventListener("keydown",e=>{if(e.key==="Escape") toggle(false)});
+    const hero = document.querySelector("#kits")!;
+    new IntersectionObserver(([entry])=>header.classList.toggle("light",!entry.isIntersecting),
+        {rootMargin:"-74px 0px 0px"}).observe(hero);
 </script>

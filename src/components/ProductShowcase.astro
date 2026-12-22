@@ -7,6 +7,12 @@ import luxpowerImg from "../assets/productos/luxpower-lux-sna-3000w.png";
 import solarPanelImg from "../assets/productos/solar-panel.png";
 import solarHCImg from "../assets/kits_empaquetados/Módulo HC 108 400-410 Watt.webp";
 
+
+const groups = [
+    { key: "paneles", title: "Paneles solares", detail: "Captan la luz del sol y generan electricidad." },
+    { key: "inversores", title: "Inversores", detail: "Convierten la energía para usarla en tus equipos." },
+    { key: "baterias", title: "Baterías", detail: "Guardan energía para cuando la necesites." },
+] as const;
 const categories = {
     products: {
         paneles: [
@@ -61,259 +67,72 @@ const categories = {
 };
 ---
 
-<section id="productos" class="py-24 bg-white text-gray-900">
+
+<section id="productos" class="bg-white py-24 text-center">
     <div class="max-w-7xl mx-auto px-6">
-        <div
-            class="mb-16 text-center animate-on-scroll opacity-0 translate-y-10 transition-all duration-700 ease-out"
-        >
-            <h2 class="text-4xl font-bold mb-4">Nuestras Soluciones</h2>
-            <p class="text-gray-600 max-w-2xl mx-auto">
-                Todo lo que necesitas para tu sistema fotovoltaico, respaldado
-                por las mejores marcas.
-            </p>
+        <div data-reveal>
+            <h2>Nuestras Soluciones</h2>
+            <p class="mt-4 text-gray-600">Todo lo que necesitas para tu sistema fotovoltaico.</p>
         </div>
-
-        <!-- Category Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <!-- Categoria: Paneles -->
-            <div
-                class="category-card cursor-pointer group bg-gray-50 rounded-2xl p-8 hover:bg-gray-100 transition-all duration-300 animate-on-scroll opacity-0 translate-y-10"
-                data-category="paneles"
-            >
-                <div class="h-48 flex items-center justify-center mb-6">
-                    <!-- Icono Panel Solar -->
-                    <svg
-                        class="w-32 h-32 text-gray-700 group-hover:text-red-600 transition-colors"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                    >
-                        <path
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="1.5"
-                            d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"
-                        ></path>
-                        <path
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="1.5"
-                            d="M13 10V3L4 14h7v7l9-11h-7z"></path>
-                    </svg>
-                </div>
-                <h3 class="text-2xl font-bold text-center mb-2">
-                    Paneles Solares
-                </h3>
-                <p class="text-center text-gray-500">
-                    Conoce nuestro catálogo de paneles solares.
-                </p>
-            </div>
-
-            <!-- Categoria: Inversores -->
-            <div
-                class="category-card cursor-pointer group bg-gray-50 rounded-2xl p-8 hover:bg-gray-100 transition-all duration-300 animate-on-scroll opacity-0 translate-y-10 delay-100"
-                data-category="inversores"
-            >
-                <div
-                    class="h-48 flex items-center justify-center mb-6 relative"
-                >
-                    <svg
-                        class="w-32 h-32 text-gray-700 group-hover:text-red-600 transition-colors"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="1.5"
-                    >
-                        <rect x="4" y="2" width="16" height="20" rx="2"></rect>
-                        <path d="M12 14v4"></path>
-                        <path d="M12 6v2"></path>
-                        <circle cx="12" cy="12" r="2"></circle>
-                        <path d="M8 6h.01"></path>
-                        <path d="M16 6h.01"></path>
-                    </svg>
-                </div>
-                <h3 class="text-2xl font-bold text-center mb-2">Inversores</h3>
-                <p class="text-center text-gray-500">
-                    Conoce nuestro catálogo de inversores solares.
-                </p>
-            </div>
-
-            <!-- Categoria: Baterias -->
-            <div
-                class="category-card cursor-pointer group bg-gray-50 rounded-2xl p-8 hover:bg-gray-100 transition-all duration-300 animate-on-scroll opacity-0 translate-y-10 delay-200"
-                data-category="baterias"
-            >
-                <div
-                    class="h-48 flex items-center justify-center mb-6 relative"
-                >
-                    <svg
-                        class="w-32 h-32 text-gray-700 group-hover:text-red-600 transition-colors"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="1.5"
-                    >
-                        <rect x="4" y="6" width="16" height="14" rx="2"></rect>
-                        <path d="M14 2v4"></path>
-                        <path d="M10 2v4"></path>
-                        <path d="M12 12v4"></path>
-                        <path d="M10 14h4"></path>
-                    </svg>
-                </div>
-                <h3 class="text-2xl font-bold text-center mb-2">Baterías</h3>
-                <p class="text-center text-gray-500">
-                    Conoce nuestro catálogo de baterías.
-                </p>
-            </div>
+        <div class="grid md:grid-cols-3 gap-5 mt-12">
+            {groups.map(({ key, title, detail },i) => (
+                <button data-reveal style={`--delay:${i*90}ms`} data-category={key} aria-haspopup="dialog" class="category-card">
+                    <span class="equipment">
+                        {categories.products[key].map(item => (
+                            <Image src={item.image} alt="" width={420}/>
+                        ))}
+                    </span>
+                    <span class="text-2xl font-semibold tracking-tight">{title}</span>
+                    <span class="block text-gray-600 mt-2 max-w-64 mx-auto">{detail}</span>
+                    <span class="more">Ver modelos <span aria-hidden="true">＋</span></span>
+                </button>
+            ))}
         </div>
     </div>
-
 </section>
-
-<!-- Modal -->
-<div
-    id="product-modal"
-    class="fixed inset-0 z-50 hidden flex items-center justify-center px-4"
->
-    <div
-        class="absolute inset-0 bg-black/60 backdrop-blur-sm"
-        id="modal-backdrop"
-    >
-    </div>
-
-    <div
-        class="bg-white rounded-2xl w-full max-w-4xl max-h-[90vh] overflow-y-auto relative z-10 p-8 shadow-2xl animate-scale-in"
-    >
-        <button
-            id="close-modal"
-            class="absolute top-4 right-4 text-gray-400 hover:text-gray-900 transition-colors"
-        >
-            <svg
-                class="w-8 h-8"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-                ><path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    d="M6 18L18 6M6 6l12 12"></path></svg
-            >
-        </button>
-
-        <h3
-            id="modal-title"
-            class="text-3xl font-bold mb-8 text-center text-gray-900"
-        >
-            Categoría
-        </h3>
-
-        <!-- Carousel -->
-        <div class="relative group/carousel">
-            <div class="overflow-hidden">
-                <div
-                    id="carousel-track"
-                    class="flex transition-transform duration-500 ease-in-out"
-                >
-                    <!-- Javascript will inject items here -->
-                </div>
-            </div>
-
-            <!-- Controls -->
-            <button
-                id="prev-slide"
-                class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 bg-white p-2 rounded-full shadow-lg text-gray-800 hover:text-red-600 disabled:opacity-50 transition-all z-20 hidden md:block"
-            >
-                <svg
-                    class="w-6 h-6"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                    ><path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        stroke-width="2"
-                        d="M15 19l-7-7 7-7"></path></svg
-                >
-            </button>
-            <button
-                id="next-slide"
-                class="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 bg-white p-2 rounded-full shadow-lg text-gray-800 hover:text-red-600 disabled:opacity-50 transition-all z-20 hidden md:block"
-            >
-                <svg
-                    class="w-6 h-6"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                    ><path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        stroke-width="2"
-                        d="M9 5l7 7-7 7"></path></svg
-                >
-            </button>
-
-            <!-- Mobile Controls (below) -->
-            <div class="flex justify-center gap-4 mt-6 md:hidden">
-                <button
-                    id="prev-slide-mobile"
-                    class="bg-gray-100 p-3 rounded-full text-gray-800 hover:bg-gray-200"
-                >
-                    <svg
-                        class="w-6 h-6"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                        ><path
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="2"
-                            d="M15 19l-7-7 7-7"></path></svg
-                    >
-                </button>
-                <button
-                    id="next-slide-mobile"
-                    class="bg-gray-100 p-3 rounded-full text-gray-800 hover:bg-gray-200"
-                >
-                    <svg
-                        class="w-6 h-6"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                        ><path
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="2"
-                            d="M9 5l7 7-7 7"></path></svg
-                    >
-                </button>
-            </div>
+{groups.map(({key,title})=> (
+    <dialog id={key} aria-label={title}>
+        <button class="close" aria-label="Cerrar">×</button>
+        <h3 class="font-semibold text-xl text-center">{title}</h3>
+        <div class="slides" aria-live="polite">
+            {categories.products[key].map(({image,title,description},i)=> (
+                <article aria-hidden={i!==0} inert={i!==0}>
+                    <Image src={image} alt={title} width={520}/>
+                    <div>
+                        <h4 class="text-2xl font-semibold tracking-tight">{title}</h4>
+                        <p class="text-gray-600 my-5">{description}</p>
+                        <a href="#contacto" class="inline-block rounded bg-gray-900 px-6 py-3 text-white">Cotizar este modelo</a>
+                    </div>
+                </article>
+            ))}
         </div>
-    </div>
-</div>
-
-<!-- Data for JS -->
-<div
-    id="products-data"
-    class="hidden"
-    data-products={JSON.stringify(categories.products)}
->
-</div>
-
+        <div class="flex items-center justify-center gap-5 text-sm">
+            <button data-step="-1" aria-label="Modelo anterior">←</button>
+            <output>1 / 2</output>
+            <button data-step="1" aria-label="Modelo siguiente">→</button>
+        </div>
+    </dialog>
+))}
 <script src="../scripts/product-showcase.ts"></script>
-
 <style>
-    .animate-scale-in {
-        animation: scaleIn 0.3s ease-out;
-    }
-    @keyframes scaleIn {
-        from {
-            opacity: 0;
-            transform: scale(0.95);
-        }
-        to {
-            opacity: 1;
-            transform: scale(1);
-        }
-    }
+    .category-card{display:flex;flex-direction:column;align-items:center;padding:32px 20px;background:linear-gradient(145deg,#f8f9fa,#eff1f3);border-radius:16px;transition:box-shadow .45s}
+    .category-card:hover{box-shadow:0 20px 36px -20px #1523383d}
+    .equipment{position:relative;width:100%;height:clamp(200px,19vw,290px);margin-bottom:26px}
+    .equipment img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;transition:opacity .55s,transform .8s cubic-bezier(.2,.8,.2,1)}
+    .equipment img+img{opacity:0;transform:translateY(10px) scale(.95)}
+    button:is(:hover,:focus-visible) .equipment img:first-child{opacity:0;transform:scale(1.06)}
+    button:is(:hover,:focus-visible) .equipment img+img{opacity:1;transform:none}
+    .more{margin-top:auto;padding-top:24px;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:500}
+    .more span,dialog button{display:grid;place-items:center;border-radius:50%;background:white;width:32px;height:32px;font-size:20px;transition:background .3s,color .3s}
+    .category-card:hover .more span,dialog button:hover{background:#171a20;color:white}
+    dialog{margin:auto;width:min(900px,94vw);max-height:92svh;overflow:auto;border-radius:18px;padding:32px 0;color:#171a20}
+    dialog[open]{animation:expand .4s ease-out}
+    @keyframes expand{from{opacity:0;transform:translateY(16px) scale(.97)}}
+    dialog::backdrop{background:#040815a6;backdrop-filter:blur(8px)}
+    dialog button{width:42px;height:42px;background:#f3f4f6}
+    .close{position:absolute;right:16px;top:18px;font-size:26px}
+    .slides{display:flex;overflow:hidden}
+    article{min-width:100%;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:36px;gap:36px;transition:transform .55s cubic-bezier(.22,.7,.22,1);transform:translateX(var(--shift,0%))}
+    article img{height:320px;width:100%;object-fit:contain}
+    @media(max-width:700px){article{grid-template-columns:1fr;gap:16px;padding:20px 24px;text-align:center}article img{height:22svh}article p{font-size:14px;margin:12px 0}article h4{font-size:20px}}
 </style>

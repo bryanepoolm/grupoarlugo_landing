@@ -1,0 +1,54 @@
+---
+import { Image } from "astro:assets";
+import home from "../assets/solar-yucatan.png";
+import plant from "../assets/industrial.png";
+import cabin from "../assets/aislado.png";
+const scenes = [
+    [home, "Hogar", "Energía en casa", "Aprovecha la luz del día para alimentar el aire acondicionado, el refrigerador y otros equipos de tu hogar."],
+    [plant, "Industria", "Energía para tu operación", "Convierte la superficie de tu nave industrial en una fuente de electricidad durante las horas de producción."],
+    [cabin, "Sin red", "Más allá de la red", "Combina paneles y baterías para iluminar una cabaña o mantener equipos en marcha después del atardecer."]
+] as const;
+---
+<section id="aplicaciones" aria-label="Aplicaciones de la energía solar">
+    {scenes.map(([src,label],i)=><Image src={src} widths={[800,1280,1664]} sizes="(max-aspect-ratio: 16/9) 156vh, 100vw" alt={`Ejemplo ilustrativo · ${label}`} class:list={{active:i===0}}/>)}
+    <div class="caption" data-reveal>
+        <div class="copy" aria-live="polite">
+            {scenes.map(([, ,title,detail],i)=><div hidden={i!==0}><h2>{title}</h2><p>{detail}</p></div>)}
+        </div>
+        <div class="switcher">
+            {scenes.map(([,label],i)=><button aria-pressed={i===0}>{label}</button>)}
+        </div>
+    </div>
+</section>
+<script>
+    const root = document.querySelector("#aplicaciones")!;
+    const buttons = root.querySelectorAll("button");
+    const photos = root.querySelectorAll("img");
+    const texts = root.querySelectorAll<HTMLElement>(".copy > div");
+    buttons.forEach((button,index) => button.onclick = () => {
+        buttons.forEach((other,i) => {
+            other.setAttribute("aria-pressed",String(index===i));
+            photos[i].classList.toggle("active",index===i);
+            texts[i].hidden = index!==i;
+        });
+    });
+</script>
+<style>
+    section{position:relative;isolation:isolate;overflow:hidden;min-height:max(600px,88svh);display:flex;align-items:end;color:white;background:#171a20}
+    img,section:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+    img{opacity:0;transform:scale(1.06);transition:opacity .85s,transform 1.6s ease-out}
+    img.active{opacity:1;transform:none}
+    section:after{content:"";z-index:-1;background:linear-gradient(transparent 25%,#05091252 52%,#050910eb)}
+    .caption{width:min(88%,1280px);margin:0 auto clamp(48px,9vh,105px);display:flex;align-items:end;justify-content:space-between;gap:32px}
+    .copy{max-width:560px}
+    .copy div{animation:appear .6s ease-out}
+    @keyframes appear{from{opacity:0;transform:translateY(12px)}}
+    p{margin-top:16px;line-height:1.6;font-size:clamp(16px,1.3vw,19px)}
+    .switcher{display:flex;width:min(100%,420px);flex-shrink:0}
+    button{position:relative;flex:1;padding:16px 0;border-top:2px solid #ffffff4d;color:#fffc;font-size:15px;font-weight:500}
+    button:before{content:"";position:absolute;top:-2px;left:0;width:100%;height:2px;background:white;transform:scaleX(0);transform-origin:left;transition:transform .5s}
+    button[aria-pressed=true]:before{transform:scaleX(1)}
+    button[aria-pressed=true]{color:white}
+    @media(max-width:1000px){.caption{flex-direction:column;align-items:start}.copy{min-height:180px}img:first-child{object-position:70% center}}
+</style>
+

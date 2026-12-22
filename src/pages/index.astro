@@ -3,62 +3,56 @@ import Layout from "../layouts/Layout.astro";
 import Navbar from "../components/Navbar.astro";
 import Hero from "../components/Hero.astro";
 import ProductShowcase from "../components/ProductShowcase.astro";
+import Applications from "../components/Applications.astro";
 import PackingProcess from "../components/PackingProcess.astro";
+import { Image } from "astro:assets";
+import team from "../assets/kits_empaquetados/mujer_empaquetando.png";
 ---
-
 <Layout title="Grupo Arlugo | Kits Solares">
-	<Navbar />
-
-	<main
-		class="snap-y snap-mandatory h-screen overflow-x-hidden overflow-y-scroll"
-	>
-		<!-- Snap sections for full page scroll effect like Tesla (optional, but requested parallax feel) -->
-
-		<div class="snap-start w-full">
-			<Hero />
-		</div>
-
-		<div class="snap-start w-full bg-white relative z-10">
-			<ProductShowcase />
-		</div>
-
-		<div class="snap-start w-full bg-gray-50 relative z-10">
-			<PackingProcess />
-		</div>
-
-		<!-- Contact / Footer Section -->
-		<div
-			id="contacto"
-			class="snap-start w-full bg-gray-900 text-white py-24 px-6 flex flex-col items-center justify-center min-h-[50vh]"
-		>
-			<h2 class="text-3xl font-bold mb-8">Contáctanos</h2>
-			<p class="mb-4 text-gray-400">
-				¿Listo para energizar tu hogar o negocio?
-			</p>
-			<div
-				class="flex flex-col md:flex-row gap-8 text-center md:text-left"
-			>
-				<div>
-					<h3 class="font-semibold text-lg mb-2">Ventas</h3>
-					<p>gerencia@grupoarlugo.mx</p>
-					<p>+52 1 452 100 0898</p>
-				</div>
-				<div>
-					<h3 class="font-semibold text-lg mb-2">Oficina</h3>
-					<p>Calle 36 S/N Int. 232 Campestre 97120, Mérida, Yucatán, México</p>
-				</div>
-			</div>
-			<footer class="mt-16 text-gray-500 text-sm">
-				&copy; {new Date().getFullYear()} Grupo Arlugo. Todos los derechos
-				reservados.
-			</footer>
-		</div>
-	</main>
+    <Navbar />
+    <main class="landing">
+        <Hero />
+        <ProductShowcase />
+        <Applications />
+        <PackingProcess />
+        <section id="nosotros" class="grid md:grid-cols-2 bg-gray-50">
+            <div class="overflow-hidden">
+                <Image src={team} alt="Preparación de equipos para envío" width={1120} class="object-cover w-full h-full max-h-[70vh]" />
+            </div>
+            <div class="self-center px-6 md:px-[12%] py-16" data-reveal>
+                <h2>Grupo Arlugo</h2>
+                <p class="mt-6 text-lg text-gray-600 leading-relaxed max-w-lg">Desde Mérida, Yucatán, distribuimos paneles, inversores y baterías para proyectos solares en México y el extranjero.</p>
+                <a href="#contacto" class="inline-block border-b mt-8 pb-1 font-medium">Habla con nuestro equipo ↗</a>
+            </div>
+        </section>
+        <section id="contacto" class="bg-gray-900 text-white pt-24 px-6 text-center">
+            <div data-reveal>
+                <h2>Contáctanos</h2>
+                <p class="mt-4 text-gray-300">¿Listo para energizar tu hogar o negocio?</p>
+                <a class="inline-block rounded bg-white text-gray-900 px-12 py-3 mt-8 font-medium hover:bg-gray-200" href="mailto:gerencia@grupoarlugo.mx?subject=Cotización%20de%20kit%20solar">Solicitar cotización</a>
+            </div>
+            <div class="flex flex-wrap justify-center gap-10 md:gap-24 text-gray-300 mt-16">
+                <div><h3 class="text-white font-semibold mb-2">Ventas</h3>
+                    <a href="mailto:gerencia@grupoarlugo.mx">gerencia@grupoarlugo.mx</a><br/>
+                    <a href="tel:+5214521000898">+52 1 452 100 0898</a>
+                </div>
+                <div class="max-w-xs"><h3 class="text-white font-semibold mb-2">Oficina</h3>
+                    <p>Calle 36 S/N Int. 232 Campestre 97120, Mérida, Yucatán, México</p>
+                </div>
+            </div>
+            <footer class="max-w-6xl mx-auto border-t border-white/15 mt-16 py-7 flex items-center justify-between text-left text-gray-400 text-sm">
+                &copy; {new Date().getFullYear()} Grupo Arlugo. Todos los derechos reservados.
+                <a href="#kits" class="text-2xl px-4 text-white" aria-label="Volver al inicio">↑</a>
+            </footer>
+        </section>
+    </main>
 </Layout>
-
-<style>
-	/* Improve snap scrolling */
-	main {
-		scroll-behavior: smooth;
-	}
-</style>
+<script>
+    const observer = new IntersectionObserver(entries => {
+        for(const entry of entries) if(entry.isIntersecting){
+            entry.target.classList.add("revealed");
+            observer.unobserve(entry.target);
+        }
+    },{threshold:.08});
+    document.querySelectorAll("[data-reveal]").forEach(element => observer.observe(element));
+</script>

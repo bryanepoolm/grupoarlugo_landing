@@ -1,66 +1,41 @@
 ---
-
+import { Image } from "astro:assets";
+import sky from "../assets/portada.png";
 ---
-
-<section
-    class="relative h-screen flex flex-col justify-between items-center text-center overflow-hidden snap-center"
->
-    <div
-        class="absolute inset-0 z-0 bg-gradient-to-b from-gray-900 to-gray-800"
-    >
-        <!-- Placeholder for Hero Image -->
-        <!-- TODO: Replace with actual image -->
-        <div
-            class="w-full h-full bg-[url('https://images.unsplash.com/photo-1509391366360-2e959784a276?q=80&w=2072&auto=format&fit=crop')] bg-cover bg-center"
-        >
-        </div>
-        <div class="absolute inset-0 bg-black/30"></div>
+<section id="kits" class="relative isolate overflow-hidden text-center text-white bg-gray-900">
+    <div class="panorama absolute inset-0 -z-20">
+        <Image src={sky} widths={[768,1280,1920]} sizes="(max-aspect-ratio: 16/9) 178vh, 100vw" alt="Paneles solares al atardecer" loading="eager" fetchpriority="high" quality={88} class="w-full h-full object-cover object-[73%_center]" />
     </div>
-
-    <div class="z-10 mt-32 animate-fade-in-up">
-        <h1
-            class="text-5xl md:text-6xl font-bold text-white mb-2 tracking-wide"
-        >
-            Energía para tu Futuro
-        </h1>
-        <p class="text-white text-lg md:text-xl">
-            Kits Solares Nacionales e Internacionales
-        </p>
+    <div class="headline">
+        <h1>Energía para tu Futuro</h1>
+        <p>Kits Solares Nacionales e Internacionales</p>
     </div>
-
-    <div
-        class="z-10 mb-24 flex flex-col md:flex-row gap-4 w-full md:w-auto px-6 animate-fade-in-up delay-200"
-    >
-        <a
-            href="#productos"
-            class="bg-white/90 backdrop-blur-sm text-gray-900 px-12 py-3 rounded rounded-sm font-medium hover:bg-white transition w-full md:w-auto"
-        >
-            Productos
-        </a>
-        <a
-            href="#contacto"
-            class="bg-gray-900/60 backdrop-blur-sm text-white px-12 py-3 rounded rounded-sm font-medium hover:bg-gray-900/80 transition w-full md:w-auto"
-        >
-            Cotizar Ahora
-        </a>
+    <div class="actions">
+        <a href="#productos" class="bg-white text-gray-900 hover:bg-gray-100">Productos</a>
+        <a href="#contacto" class="bg-[#171a20]/80 backdrop-blur-md hover:bg-black">Cotizar Ahora</a>
     </div>
+    <a class="down" href="#productos" aria-label="Bajar al catálogo">
+        <svg width="26" height="20" viewBox="0 0 26 20" fill="none"><path d="m3 5 10 9L23 5" stroke="currentColor" stroke-width="1.7"/></svg>
+    </a>
 </section>
-
 <style>
-    @keyframes fadeInUp {
-        from {
-            opacity: 0;
-            transform: translateY(20px);
-        }
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
+    section{min-height:max(520px,100svh);display:flex;flex-direction:column;justify-content:space-between;padding:clamp(112px,16svh,195px) 20px clamp(76px,11svh,130px)}
+    section:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#07152766,#0b17293d 28%,transparent 52%,#04101e70)}
+    h1{font-size:clamp(2.65rem,5vw,5rem);font-weight:600;line-height:1.06;letter-spacing:-.05em;text-wrap:balance}
+    p{font-size:clamp(16px,1.5vw,21px);margin-top:14px;text-wrap:balance}
+    .headline,.actions{animation:enter 1s cubic-bezier(.2,.8,.2,1) both}
+    .actions{display:flex;gap:18px;justify-content:center;animation-delay:.25s}
+    .actions a{width:min(260px,44vw);border-radius:5px;font-size:15px;font-weight:600;padding:14px 4px;transition:background .35s,transform .35s}
+    .actions a:hover{transform:translateY(-3px)}
+    .down{position:absolute;bottom:2.8svh;left:50%;margin-left:-23px;padding:10px;animation:hint 2s ease-in-out 2}
+    img{animation:focus 4.8s ease-out both}
+    @keyframes focus{from{transform:scale(1.09)}}
+    @keyframes enter{from{opacity:0;transform:translateY(25px)}}
+    @keyframes hint{50%{transform:translateY(6px)}}
+    @supports(animation-timeline:scroll()){
+        .panorama{animation:drift linear both;animation-timeline:scroll();animation-range:0 100vh}
     }
-    .animate-fade-in-up {
-        animation: fadeInUp 0.8s ease-out forwards;
-    }
-    .delay-200 {
-        animation-delay: 0.2s;
-    }
+    @keyframes drift{to{transform:translateY(25%)}}
+    @media(max-width:560px){.actions{flex-direction:column;gap:12px}.actions a{width:100%}h1{max-width:350px;margin:auto}}
 </style>
+

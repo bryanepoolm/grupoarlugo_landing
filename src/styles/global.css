@@ -29,3 +29,17 @@
 ::-webkit-scrollbar-thumb:hover {
   background: #555;
 }
+body:has(dialog[open]) { overflow:hidden; }
+button { cursor:pointer; }
+.landing { color:#171a20; }
+.landing section { scroll-margin-top:72px; }
+.landing h2 { font-size:clamp(2rem,3.7vw,3.6rem); line-height:1.09; letter-spacing:-.045em; font-weight:600; }
+@media(prefers-reduced-motion:no-preference){
+  [data-reveal].revealed { animation: reveal .85s cubic-bezier(.2,.8,.2,1) var(--delay,0s) backwards; }
+  @keyframes reveal { from { opacity:0; transform:translateY(32px); } }
+}
+@media(prefers-reduced-motion:reduce){
+  html { scroll-behavior:auto; }
+  *,*::before,*::after { animation:none!important; transition:none!important; }
+}
+@media(max-width:1020px){ .landing section {scroll-margin-top:64px} }
